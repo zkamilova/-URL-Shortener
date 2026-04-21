@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onlayn Do'kon 🛒</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .product-card { transition: all 0.3s ease; }
+        .product-card:hover { transform: translateY(-8px); }
+        .cart-badge { animation: pulse 1s infinite; }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        .toast { animation: slideIn 0.3s ease; }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between gap-4">
+                <h1 class="text-2xl font-bold text-indigo-600 flex items-center gap-2">
+                    <i class="fas fa-shopping-bag"></i> Do'kon
+                </h1>
+                
+                <!-- Search -->
+                <div class="flex-1 max-w-xl">
+                    <div class="relative">
+                        <input type="text" id="searchInput" placeholder="Mahsulot qidirish..." 
+                            class="w-full pl-10 pr-4 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                </div>
+                
+                <!-- Wishlist & Cart -->
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleWishlist()" class="relative p-2 text-gray-600 hover:text-red-500 transition">
+                        <i class="fas fa-heart text-xl"></i>
+                        <span id="wishlistCount" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                    <button onclick="toggleCart()" class="relative p-2 text-gray-600 hover:text-indigo-600 transition">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cartCount" class="cart-badge absolute -top-1 -right-1 bg-indigo-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Categories -->
+            <div class="flex gap-3 mt-4 overflow-x-auto pb-2">
+                <button onclick="filterProducts('all')" class="category-btn px-4 py-2 rounded-full text-sm font-medium bg-indigo-600 text-white" data-category="all">
+                    Hammasi
+                </button>
+                <button onclick="filterProducts('electronics')" class="category-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-200 text-gray-700 hover:bg-indigo-100" data-category="electronics">
+                    Elektronika
+                </button>
+                <button onclick="filterProducts('clothing')" class="category-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-200 text-gray-700 hover:bg-indigo-100" data-category="clothing">
+                    Kiyimlar
+                </button>
+                <button onclick="filterProducts('accessories')" class="category-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-200 text-gray-700 hover:bg-indigo-100" data-category="accessories">
+                    Aksessuarlar
+                </button>
+                <button onclick="filterProducts('home')" class="category-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-200 text-gray-700 hover:bg-indigo-100" data-category="home">
+                    Uy ro'yxati
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sort -->
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+        <p id="productCount" class="text-gray-600">20 ta mahsulot</p>
+        <select id="sortSelect" onchange="sortProducts()" class="px-4 py-2 border rounded-lg focus:outline-none">
+            <option value="default">Saralash</option>
+            <option value="price-asc">Narx: Arzon → Qimmat</option>
+            <option value="price-desc">Narx: Qimmat → Arzon</option>
+            <option value="name">Nom bo'yicha</option>
+        </select>
+    </div>
+
+    <!-- Products Grid -->
+    <main class="max-w-7xl mx-auto px-4 pb-20">
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        </div>
+    </main>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cartSidebar" class="fixed inset-y-0 right-0 w-96 bg-white shadow-2xl transform translate-x-full transition-transform z-50">
+        <div class="h-full flex flex-col">
+            <div class="p-4 border-b flex justify-between items-center bg-indigo-600 text-white">
+                <h2 class="text-xl font-bold"><i class="fas fa-shopping-cart mr-2"></i>Savat</h2>
+                <button onclick="toggleCart()" class="text-white hover:text-gray-200">
