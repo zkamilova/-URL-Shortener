@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Live Clock</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: black;
+      color: #0f0;
+      font-family: Arial;
+    }
+
+    .clock {
+      font-size: 60px;
+      background: #111;
+      padding: 30px 50px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px #0f0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="clock" id="clock">
+  00:00:00
+</div>
+
+<script>
+  function updateClock() {
+    let now = new Date();
+
+    let hours = String(now.getHours()).padStart(2, '0');
+    let minutes = String(now.getMinutes()).padStart(2, '0');
+    let seconds = String(now.getSeconds()).padStart(2, '0');
+
+    document.getElementById("clock").textContent =
+      `${hours}:${minutes}:${seconds}`;
+  }
+
+  setInterval(updateClock, 1000);
+  updateClock();
+</script>
+
+</body>
+</html>
