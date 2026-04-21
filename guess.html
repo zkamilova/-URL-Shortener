@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Guess the Number</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #222;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .game {
+      text-align: center;
+      background: #333;
+      padding: 30px;
+      border-radius: 15px;
+      width: 300px;
+    }
+
+    input {
+      padding: 10px;
+      width: 80%;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      background: orange;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="game">
+  <h2>Guess the Number</h2>
+  <p>1 dan 100 gacha son o‘yladim</p>
+
+  <input type="number" id="guess" placeholder="Enter number">
+  <br>
+  <button onclick="checkGuess()">Check</button>
+
+  <p id="result"></p>
+  <p id="attempts"></p>
+</div>
+
+<script>
+  let randomNumber = Math.floor(Math.random() * 100) + 1;
+  let tries = 0;
+
+  function checkGuess() {
+    let userGuess = Number(document.getElementById("guess").value);
+    let result = document.getElementById("result");
+    let attempts = document.getElementById("attempts");
+
+    if (!userGuess) return;
+
+    tries++;
+
+    if (userGuess === randomNumber) {
+      result.textContent = "🎉 To‘g‘ri topding!";
+      attempts.textContent = "Urinishlar soni: " + tries;
+    } else if (userGuess > randomNumber) {
+      result.textContent = "⬇️ Kichikroq son kiriting";
+    } else {
+      result.textContent = "⬆️ Kattaroq son kiriting";
+    }
+  }
+</script>
+
+</body>
+</html>
