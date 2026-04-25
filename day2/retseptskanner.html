@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Receipt Scanner</title>
+
+  <!-- STYLE -->
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    input, button {
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    pre {
+      text-align: left;
+      background: #fff;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 8px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      white-space: pre-wrap;
+    }
+
+    #status {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🧾 Receipt Scanner</h1>
+
+  <input type="file" id="imageInput" accept="image/*"><br>
+  <button onclick="scanText()">Scan</button>
+
+  <p id="status"></p>
+  <pre id="result"></pre>
+
+  <!-- Tesseract CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@2/dist/tesseract.min.js"></script>
+
+  <!-- SCRIPT -->
+  <script>
+    function scanText() {
+      const input = document.getElementById("imageInput");
+      const status = document.getElementById("status");
+      const result = document.getElementById("result");
+
+      if (input.files.length === 0) {
+        alert("Rasm tanlang!");
+        return;
+      }
+
+      const file = input.files[0];
+
+      status.textContent = "⏳ Scanning...";
+
+      Tesseract.recognize(
+        file,
+        'eng',
+        {
+          logger: m => console.log(m)
+        }
+      ).then(({ data: { text } }) => {
+        status.textContent = "✅ Done!";
+        result.textContent = text;
+      }).catch(err => {
+        status.textContent = "❌ Error";
+        console.error(err);
+      });
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Notes App</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #222;
+      color: white;
+      display: flex;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .container {
+      width: 350px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 80px;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      background: orange;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .note {
+      background: #333;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+    }
+
+    .actions {
+      margin-top: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .delete {
+      background: crimson;
+      border: none;
+      color: white;
+      padding: 5px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .edit {
+      background: #00c853;
+      border: none;
+      color: white;
+      padding: 5px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Notes App</h2>
+
+  <textarea id="noteInput" placeholder="Write something..."></textarea>
+  <button onclick="addNote()">Save Note</button>
+
+  <div id="notes"></div>
+</div>
+
+<script>
+  let notes = JSON.parse(localStorage.getItem("notes")) || [];
+
+  function render() {
+    let container = document.getElementById("notes");
+    container.innerHTML = "";
+
+    notes.forEach((note, index) => {
+      let div = document.createElement("div");
+      div.className = "note";
+
+      div.innerHTML = `
+        <p>${note}</p>
+        <div class="actions">
+          <button class="edit" onclick="editNote(${index})">Edit</button>
+          <button class="delete" onclick="deleteNote(${index})">Delete</button>
+        </div>
+      `;
+
+      container.appendChild(div);
+    });
+
+    localStorage.setItem("notes", JSON.stringify(notes));
+  }
+
+  function addNote() {
+    let input = document.getElementById("noteInput");
+    if (!input.value) return;
+
+    notes.push(input.value);
+    input.value = "";
+    render();
+  }
+
+  function deleteNote(index) {
+    notes.splice(index, 1);
+    render();
+  }
+
+  function editNote(index) {
+    let newText = prompt("Edit note:", notes[index]);
+    if (newText !== null) {
+      notes[index] = newText;
+      render();
+    }
+  }
+
+  render();
+</script>
+
+</body>
+</html>
