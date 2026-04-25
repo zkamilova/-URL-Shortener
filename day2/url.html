@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>URL Shortener</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 300px;
+      max-width: 90%;
+    }
+
+    button {
+      cursor: pointer;
+      background: #673ab7;
+      color: white;
+      border: none;
+      width: auto;
+    }
+
+    .result {
+      margin-top: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      display: inline-block;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    .link {
+      color: #673ab7;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🔗 URL Shortener</h1>
+
+  <input type="text" id="urlInput" placeholder="Uzun linkni kiriting..."><br>
+  <button onclick="shorten()">Shorten</button>
+
+  <div id="output"></div>
+
+  <script>
+    function generateCode(length = 6) {
+      const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+      let result = "";
+      for (let i = 0; i < length; i++) {
+        result += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return result;
+    }
+
+    function shorten() {
+      const input = document.getElementById("urlInput").value.trim();
+      const output = document.getElementById("output");
+
+      if (!input.startsWith("http")) {
+        alert("Link http yoki https bilan boshlanishi kerak!");
+        return;
+      }
+
+      const shortCode = generateCode();
+      const shortUrl = "https://short.ly/" + shortCode;
+
+      output.innerHTML = `
+        <div class="result">
+          <p><b>Short link:</b></p>
+          <p class="link">${shortUrl}</p>
+          <button onclick="copyLink('${shortUrl}')">Copy</button>
+        </div>
+      `;
+    }
+
+    function copyLink(link) {
+      navigator.clipboard.writeText(link);
+      alert("Nusxa olindi!");
+    }
+  </script>
+
+</body>
+</html>
